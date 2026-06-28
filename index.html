@@ -31,6 +31,13 @@
     display:flex;align-items:center;justify-content:center;gap:13px;}
   .logo-mark{width:48px;height:48px;flex-shrink:0;display:inline-flex;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.28));}
   .logo-mark svg{width:100%;height:100%;display:block;}
+  .lang-bar{display:flex;justify-content:center;gap:14px;margin:22px 0 8px;}
+  .lang-btn{padding:0;background:none;border:2px solid transparent;border-radius:7px;cursor:pointer;line-height:0;
+    width:46px;height:30px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,0.35);opacity:0.62;transition:opacity .15s,border-color .15s,transform .1s;}
+  .lang-btn svg{width:100%;height:100%;display:block;border-radius:4px;}
+  .lang-btn:hover{opacity:0.9;}
+  .lang-btn.sel{opacity:1;border-color:var(--gold);}
+  .lang-btn:active{transform:scale(0.95);}
   .logo{font-weight:900;font-size:2.1rem;letter-spacing:2px;color:#ffffff;-webkit-text-fill-color:#ffffff;-webkit-text-stroke:2px var(--red-deep);paint-order:stroke fill;text-shadow:2px 2px 0 rgba(178,58,51,0.25);line-height:1;}
   .subtitle{text-align:center;color:var(--muted);font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;margin:0 0 18px;font-weight:700;}
 
@@ -39,6 +46,7 @@
   .panel h2{margin:0 0 13px;font-size:1rem;color:var(--gold);letter-spacing:0.5px;text-transform:uppercase;font-weight:800;padding-bottom:8px;border-bottom:1px solid var(--gold-soft);}
   label{display:block;font-size:0.82rem;color:var(--muted);margin-bottom:5px;}
   input[type="text"],input[type="number"]{width:100%;padding:13px;border-radius:10px;border:1.5px solid var(--gold-deep);background:var(--cream2);color:var(--ink);font-size:1rem;outline:none;font-weight:600;}
+  #nameInputs{display:flex;flex-direction:column;gap:6px;}
   input:focus{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft);}
 
   button{border:none;border-radius:10px;font-size:1rem;font-weight:700;padding:13px 16px;cursor:pointer;color:#fff;transition:transform .05s ease,opacity .15s,box-shadow .15s,background .15s;}
@@ -86,10 +94,11 @@
   .sb-ico{display:inline-flex;align-items:center;justify-content:center;width:21px;height:25px;position:relative;}
   .sb-ico svg{max-width:100%;max-height:100%;}
   .sb-ico.mand .mand-star{position:absolute;top:-5px;right:-7px;font-size:9px;color:var(--gold);}
+  .scoreboard-table th:nth-child(2),.scoreboard-table td:nth-child(2),.scoreboard-table th:nth-child(7),.scoreboard-table td:nth-child(7),.scoreboard-table th:nth-child(8),.scoreboard-table td:nth-child(8){border-left:1px solid var(--gold-soft);}
 
   .picker-name{font-size:1.15rem;font-weight:800;color:var(--gold);text-align:center;margin:0 0 4px;}
   .picker-sub{text-align:center;color:var(--muted);font-size:0.8rem;margin:0 0 14px;}
-  .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+  .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;grid-auto-rows:1fr;}
   .mode-grid .full{grid-column:1/-1;}
   .mode-btn{display:flex;align-items:center;gap:11px;background:var(--cream);color:var(--ink);border:1.5px solid var(--gold-deep);border-radius:11px;padding:12px;font-weight:800;font-size:0.95rem;text-align:left;line-height:1.22;}
   .mb-ico{flex-shrink:0;width:30px;height:36px;display:flex;align-items:center;justify-content:center;}
@@ -160,41 +169,41 @@
 </head>
 <body>
   <div class="logo-banner"><span class="logo-mark"><svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs> <radialGradient id="felt" cx="50%" cy="40%" r="72%"> <stop offset="0%" stop-color="#13934f"/><stop offset="55%" stop-color="#0c7a40"/> <stop offset="100%" stop-color="#063b20"/> </radialGradient> <radialGradient id="spot" cx="50%" cy="44%" r="42%"> <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/> <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/> </radialGradient> <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"> <stop offset="0%" stop-color="#f6df8f"/><stop offset="48%" stop-color="#edc961"/> <stop offset="100%" stop-color="#bd9430"/> </linearGradient> <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"> <stop offset="0%" stop-color="#fffaf0"/><stop offset="100%" stop-color="#f3e8cf"/> </linearGradient> </defs><rect x="0" y="0" width="512" height="512" rx="100" fill="url(#felt)"/><circle cx="256" cy="232" r="190" fill="url(#spot)"/><rect x="40" y="40" width="432" height="432" rx="72" fill="none" stroke="url(#gold)" stroke-width="13"/><rect x="58" y="58" width="396" height="396" rx="58" fill="none" stroke="url(#gold)" stroke-width="4" opacity="0.85"/><path transform="translate(96 96) scale(1.7)" d="M0 7.2C0 7.2 -9.5 1 -9.5 -5.6 -9.5 -8.9 -7.1 -10.8 -4.7 -10.8 -2.8 -10.8 -1.1 -9.7 0 -8 1.1 -9.7 2.8 -10.8 4.7 -10.8 7.1 -10.8 9.5 -8.9 9.5 -5.6 9.5 1 0 7.2 0 7.2Z" fill="url(#gold)" opacity="0.9"/><path transform="translate(416 96) scale(1.7)" d="M0 7.2C0 7.2 -9.5 1 -9.5 -5.6 -9.5 -8.9 -7.1 -10.8 -4.7 -10.8 -2.8 -10.8 -1.1 -9.7 0 -8 1.1 -9.7 2.8 -10.8 4.7 -10.8 7.1 -10.8 9.5 -8.9 9.5 -5.6 9.5 1 0 7.2 0 7.2Z" fill="url(#gold)" opacity="0.9"/><path transform="translate(96 416) scale(1.7)" d="M0 7.2C0 7.2 -9.5 1 -9.5 -5.6 -9.5 -8.9 -7.1 -10.8 -4.7 -10.8 -2.8 -10.8 -1.1 -9.7 0 -8 1.1 -9.7 2.8 -10.8 4.7 -10.8 7.1 -10.8 9.5 -8.9 9.5 -5.6 9.5 1 0 7.2 0 7.2Z" fill="url(#gold)" opacity="0.9"/><path transform="translate(416 416) scale(1.7)" d="M0 7.2C0 7.2 -9.5 1 -9.5 -5.6 -9.5 -8.9 -7.1 -10.8 -4.7 -10.8 -2.8 -10.8 -1.1 -9.7 0 -8 1.1 -9.7 2.8 -10.8 4.7 -10.8 7.1 -10.8 9.5 -8.9 9.5 -5.6 9.5 1 0 7.2 0 7.2Z" fill="url(#gold)" opacity="0.9"/><g transform="rotate(-28 256 360)"><rect x="192.0" y="162" width="128" height="196" rx="20" fill="url(#card)" stroke="#a32b27" stroke-width="7"/><path transform="translate(256 196) scale(1.7)" d="M0 7.2C0 7.2 -9.5 1 -9.5 -5.6 -9.5 -8.9 -7.1 -10.8 -4.7 -10.8 -2.8 -10.8 -1.1 -9.7 0 -8 1.1 -9.7 2.8 -10.8 4.7 -10.8 7.1 -10.8 9.5 -8.9 9.5 -5.6 9.5 1 0 7.2 0 7.2Z" fill="#d23b34" opacity="1"/></g><g transform="rotate(28 256 360)"><rect x="192.0" y="162" width="128" height="196" rx="20" fill="url(#card)" stroke="#a32b27" stroke-width="7"/><path transform="translate(256 196) scale(1.7)" d="M0 7.2C0 7.2 -9.5 1 -9.5 -5.6 -9.5 -8.9 -7.1 -10.8 -4.7 -10.8 -2.8 -10.8 -1.1 -9.7 0 -8 1.1 -9.7 2.8 -10.8 4.7 -10.8 7.1 -10.8 9.5 -8.9 9.5 -5.6 9.5 1 0 7.2 0 7.2Z" fill="#d23b34" opacity="1"/></g><rect x="168.0" y="120" width="176" height="236" rx="24" fill="url(#card)" stroke="#a32b27" stroke-width="8"/><rect x="178.0" y="130" width="156" height="216" rx="16" fill="none" stroke="#edc961" stroke-width="2.5" opacity="0.8"/><text x="194.0" y="170" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="40" fill="#d23b34">R</text><text x="318.0" y="334" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="40" fill="#d23b34" transform="rotate(180 318.0 320)">R</text><text x="256" y="290.0" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="150" fill="#d23b34" text-anchor="middle">R</text></svg></span><span class="logo">REOSIET</span></div>
-  <p class="subtitle">Score tracker · lowest wins</p>
+  <p class="subtitle" data-i18n="subtitle">Score tracker · lowest wins</p>
 
   <!-- ===== SETUP ===== -->
   <div id="setupScreen">
     <div class="panel">
-      <h2>Players</h2>
-      <label>How many players?</label>
+      <h2 data-i18n="players">Players</h2>
+      <label data-i18n="howMany">How many players?</label>
       <div class="seg" id="countSeg">
         <button data-n="4">4</button><button data-n="5">5</button><button data-n="6">6</button>
       </div>
-      <p class="hint" id="deckHint">4 players · deck 7–A · 8 hearts in play.</p>
+      <p class="hint" id="deckHint"></p>
       <div style="height:10px"></div>
-      <label>Names, in clockwise seating order (right to left)</label>
+      <label data-i18n="namesLabel">Names, in clockwise seating order (right to left)</label>
       <div id="nameInputs"></div>
     </div>
 
-    <button class="btn-ghost" id="settingsToggle" style="width:100%">⚙️ Point settings</button>
+    <button class="btn-ghost" id="settingsToggle" data-i18n="settingsToggle" style="width:100%">⚙️ Point settings</button>
     <div class="panel settings-body" id="settingsBody" style="margin-top:12px">
       <div class="settings-grid">
-        <div><label>Per trick (no hands)</label><input type="number" id="set_trick" value="10"></div>
-        <div><label>Per heart (no hearts)</label><input type="number" id="set_heart" value="10"></div>
-        <div><label>Per queen (no queens)</label><input type="number" id="set_queen" value="25"></div>
-        <div><label>King of hearts</label><input type="number" id="set_king" value="50"></div>
-        <div><label>No-hands sweep (all 8)</label><input type="number" id="set_moon" value="80"></div>
+        <div><label data-i18n="setTrick">Per trick (no hands)</label><input type="number" id="set_trick" value="10"></div>
+        <div><label data-i18n="setHeart">Per heart (no hearts)</label><input type="number" id="set_heart" value="10"></div>
+        <div><label data-i18n="setQueen">Per queen (no queens)</label><input type="number" id="set_queen" value="25"></div>
+        <div><label data-i18n="setKing">King of hearts</label><input type="number" id="set_king" value="50"></div>
+        <div><label data-i18n="setMoon">No-hands sweep (all 8)</label><input type="number" id="set_moon" value="80"></div>
         <div></div>
-        <div><label>Reosiet winner</label><input type="number" id="set_reoWin" value="-100"></div>
-        <div><label>Reosiet runner-up</label><input type="number" id="set_reoRun" value="-50"></div>
+        <div><label data-i18n="reoWinLbl">Reosiet winner</label><input type="number" id="set_reoWin" value="-100"></div>
+        <div><label data-i18n="reoRunLbl">Reosiet runner-up</label><input type="number" id="set_reoRun" value="-50"></div>
       </div>
-      <p class="hint">Defaults match the standard family rules. Negative numbers reduce a player's score.</p>
+      <p class="hint" data-i18n="settingsHint">Defaults match the standard family rules. Negative numbers reduce a player's score.</p>
     </div>
 
     <div style="height:10px"></div>
-    <button class="btn-primary" id="startBtn">Start Game</button>
+    <button class="btn-primary" id="startBtn" data-i18n="startGame">Start Game</button>
     <div style="height:10px"></div>
-    <button class="btn-ghost rules-open" style="width:100%">📖 Rules — how to play</button>
+    <button class="btn-ghost rules-open" data-i18n="rulesBtn" style="width:100%">📖 Rules — how to play</button>
   </div>
 
   <!-- ===== GAME ===== -->
@@ -204,17 +213,17 @@
     <div class="panel">
       <div class="badge" id="phaseBadge"></div>
       <div class="sb-head">
-        <h2>Scoreboard</h2>
+        <h2 data-i18n="scoreboard">Scoreboard</h2>
         <div class="sb-toggle" id="sbToggle">
-          <button data-view="scores">Scores</button>
-          <button data-view="chosen" class="sel">Chosen</button>
+          <button data-view="scores" data-i18n="scores">Scores</button>
+          <button data-view="chosen" class="sel" data-i18n="chosen">Chosen</button>
         </div>
       </div>
       <div id="scoreboard"></div>
     </div>
 
     <div class="panel" id="pickPanel">
-      <h2>Choose a game</h2>
+      <h2 data-i18n="chooseGame">Choose a game</h2>
       <p class="picker-name" id="pickerName"></p>
       <p class="picker-sub" id="pickerSub"></p>
       <div class="mode-grid" id="modeGrid"></div>
@@ -224,33 +233,33 @@
       <h2 id="entryTitle"></h2>
       <div id="entryBody"></div>
       <div style="height:6px"></div>
-      <button class="btn-accent" id="submitEntryBtn">Submit Round</button>
+      <button class="btn-accent" id="submitEntryBtn" data-i18n="submitRound">Submit Round</button>
       <div style="height:8px"></div>
-      <button class="btn-ghost" id="backBtn" style="width:100%">← Back to game choice</button>
+      <button class="btn-ghost" id="backBtn" data-i18n="backChoice" style="width:100%">← Back to game choice</button>
     </div>
 
     <div class="panel footer-actions">
       <div class="btn-row">
-        <button class="btn-ghost" id="undoBtn">↶ Undo round</button>
-        <button class="btn-ghost" id="historyBtn">History</button>
+        <button class="btn-ghost" id="undoBtn" data-i18n="undoRound">↶ Undo round</button>
+        <button class="btn-ghost" id="historyBtn" data-i18n="history">History</button>
       </div>
       <div id="historyArea" class="hidden"></div>
       <div style="height:10px"></div>
-      <button class="btn-ghost rules-open" style="width:100%">📖 Rules — how to play</button>
+      <button class="btn-ghost rules-open" data-i18n="rulesBtn" style="width:100%">📖 Rules — how to play</button>
       <div style="height:10px"></div>
-      <button class="btn-danger" id="resetBtn" style="width:100%">End game / Reset</button>
+      <button class="btn-danger" id="resetBtn" data-i18n="endReset" style="width:100%">End game / Reset</button>
     </div>
   </div>
 
   <div id="rulesOverlay" class="overlay hidden">
     <div class="overlay-inner">
       <div class="rules-head">
-        <span class="logo" style="font-size:1.4rem;-webkit-text-stroke-width:1.6px;">RULES</span>
+        <span class="logo" data-i18n="rulesTitle" style="font-size:1.4rem;-webkit-text-stroke-width:1.6px;">RULES</span>
         <button class="rules-close" id="rulesClose" aria-label="Close">✕</button>
       </div>
       <div class="rules-body" id="rulesBody"></div>
       <div style="height:14px"></div>
-      <button class="btn-primary" id="rulesCloseBtn">Close</button>
+      <button class="btn-primary" id="rulesCloseBtn" data-i18n="close">Close</button>
     </div>
   </div>
 
@@ -258,16 +267,196 @@
     <div class="overlay-inner confirm-card">
       <p id="confirmMsg" class="confirm-msg"></p>
       <div class="btn-row">
-        <button class="btn-ghost" id="confirmNo">Cancel</button>
-        <button class="btn-danger" id="confirmYes">Confirm</button>
+        <button class="btn-ghost" id="confirmNo" data-i18n="cancel">Cancel</button>
+        <button class="btn-danger" id="confirmYes" data-i18n="confirm">Confirm</button>
       </div>
     </div>
+  </div>
+
+  <div class="lang-bar" id="langBar">
+    <button class="lang-btn" data-lang="en" aria-label="English" title="English">
+      <svg viewBox="0 0 60 30"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/><rect x="25" width="10" height="30" fill="#fff"/><rect y="10" width="60" height="10" fill="#fff"/><rect x="27" width="6" height="30" fill="#C8102E"/><rect y="12" width="60" height="6" fill="#C8102E"/></svg>
+    </button>
+    <button class="lang-btn" data-lang="nl" aria-label="Nederlands" title="Nederlands">
+      <svg viewBox="0 0 60 30"><rect width="60" height="10" fill="#AE1C28"/><rect y="10" width="60" height="10" fill="#fff"/><rect y="20" width="60" height="10" fill="#21468B"/></svg>
+    </button>
   </div>
 
 <script>
 (function(){
   "use strict";
   const STORE="reosiet_tracker_v1";
+
+  // ================= i18n =================
+  let LANG="en";
+  const LANG_STORE="reosiet_lang";
+  function loadLang(){ try{ const l=localStorage.getItem(LANG_STORE); if(l==="en"||l==="nl") LANG=l; }catch(e){} }
+  function saveLang(){ try{ localStorage.setItem(LANG_STORE,LANG); }catch(e){} }
+
+  const STR={
+    en:{
+      subtitle:"Score tracker · lowest wins",
+      players:"Players", howMany:"How many players?",
+      namesLabel:"Names, in clockwise seating order (right to left)",
+      settingsToggle:"⚙️ Point settings",
+      setTrick:"Per trick (no hands)", setHeart:"Per heart (no hearts)",
+      setQueen:"Per queen (no queens)", setKing:"King of hearts",
+      setMoon:"No-hands sweep (all 8)", reoWinLbl:"Reosiet winner", reoRunLbl:"Reosiet runner-up",
+      settingsHint:"Defaults match the standard family rules. Negative numbers reduce a player's score.",
+      startGame:"Start Game", rulesBtn:"📖 Rules — how to play",
+      scoreboard:"Scoreboard", scores:"Scores", chosen:"Chosen",
+      chooseGame:"Choose a game", submitRound:"Submit Round", backChoice:"← Back to game choice",
+      undoRound:"↶ Undo round", history:"History", endReset:"End game / Reset",
+      rulesTitle:"RULES", close:"Close", cancel:"Cancel", confirm:"Confirm",
+      player:"Player", score:"Score", tapSeat:"Tap: seating order", tapPoints:"Tap: sort by points",
+      thReoMand:"Mandatory Reosiet",
+      modes:{nohands:"No hands",nohearts:"No hearts",noqueens:"No queens",noking:"No king of hearts",reosiet:"Reosiet"},
+      kindNoun:{trick:"trick",heart:"heart",queen:"queen"},
+      seat:i=>`Player ${i}`,
+      deckLine:(n,deck,h)=>`${n} players · deck ${deck} · ${h} hearts in play.`,
+      needNames:"⚠ Please enter a name for every seat.",
+      gameComplete:"Game complete",
+      mainPhase:(a,b)=>`Main phase · round <b>${a}</b> / ${b}`,
+      finalPhase:(a,b)=>`Final Reosiet · round <b>${a}</b> / ${b}`,
+      finalSub:"Final phase — everyone plays Reosiet",
+      pickRemaining:n=>`Pick one of your remaining games (${n} left)`,
+      reoSmall:(w,r)=>`winner ${w} · runner-up ${r}`,
+      winner:"Winner", winners:"Winners",
+      lowestScore:n=>`${n} points — lowest score`,
+      chosenBy:name=>`chosen by ${name}`,
+      whoKing:"Who took the K♥?",
+      sliderHint:(kind,target)=>`Slide each player's ${kind} count — must total ${target}.`,
+      tally:target=>`Total <b id="tallyNum">0</b> / ${target}`,
+      reoEntryHint:"Pick the winner (1st to empty their hand) and the runner-up (2nd).",
+      winnerLabel:v=>`Winner (${v})`, runnerLabel:v=>`Runner-up (${v})`,
+      sweptMsg:name=>`<b>${name}</b> swept all 8 tricks. Choose how to score it:`,
+      moonSelf:(name,v)=>`${name} −${v}`, moonOthers:v=>`Others +${v} each`,
+      noRounds:"No rounds yet.", roundCol:"Round", totalRow:"Total",
+      undoConfirm:"Undo the last submitted round?",
+      resetConfirm:"End the game and clear all players and scores?",
+      cardsWord:"cards",
+      hints:(s,hearts)=>({
+        nohands:`${s.trick}/trick · sweep ${s.moon}`,
+        nohearts:`${s.heart}/heart · ${hearts} hearts`,
+        noqueens:`${s.queen}/queen · 4 queens`,
+        noking:`${s.king} for the K♥`,
+        reosiet:`win ${s.reoWin} · 2nd ${s.reoRun}`
+      }),
+      rulesDescs:(cnt,hearts,s)=>({
+        nohands:`Every trick (hand) you win = <b>${s.trick}</b> pts. 8 tricks → ${s.trick*8} total. <em>Shoot the moon:</em> if one player takes <b>all 8</b> tricks, they choose either <b>${-s.moon}</b> for themselves, or <b>+${s.moon}</b> for every other player.`,
+        nohearts:`Every heart you take = <b>${s.heart}</b> pts. With ${cnt} players that's <b>${hearts}</b> hearts in play → ${s.heart*hearts} total.`,
+        noqueens:`Every queen you take = <b>${s.queen}</b> pts. 4 queens → ${s.queen*4} total.`,
+        noking:`Taking the King of Hearts = <b>${s.king}</b> pts — a single card, so one player takes the hit.`,
+        reosiet:`A card-shedding round. <b>Winner</b> (first to empty their hand) scores <b>${s.reoWin}</b>, <b>runner-up</b> (second) scores <b>${s.reoRun}</b>, everyone else 0. These reduce your score.`
+      }),
+      rulesBody:(cnt,deck,hearts,s,modesHtml)=>`
+        <h3>Goal</h3>
+        <p>Reosiet is a trick-taking game in the <strong>Hearts</strong> family, with a family twist. You collect penalty points in most rounds — and can <strong>subtract</strong> points in Reosiet. The player with the <strong>lowest</strong> total at the end wins.</p>
+        <h3>Players &amp; dealing</h3>
+        <p>${cnt} players, seated in a fixed clockwise order (right to left). The deck is sized so everyone gets 8 cards: <strong>${deck}</strong>. Every round has exactly <strong>8 tricks</strong> — more players just means more cards per trick.</p>
+        <h3>How a game runs</h3>
+        <p>On your turn (clockwise) you choose one of the five games you haven't played yet. Once everyone has played all five, a <strong>final phase</strong> has everyone play Reosiet one more time — ${cnt} × 6 = <strong>${cnt*6} rounds</strong> total.</p>
+        <h3>The five games &amp; scoring</h3>
+        <p style="color:var(--muted);font-size:0.8rem;margin-bottom:10px">Point values shown are your current settings — adjust them on the start screen.</p>
+        ${modesHtml}
+        <h3>Playing a Reosiet round</h3>
+        <ul>
+          <li>The starting player lays down <strong>one card</strong>. Its rank becomes the opening rank for <em>every</em> suit.</li>
+          <li>Clockwise, on your turn you either <strong>open a new suit</strong> at that rank, or <strong>extend</strong> a suit with a card one rank above or below the end of its run. (Opener 10♥ → next player may play 9♥ or J♥, or open 10♦ / 10♣ / 10♠.)</li>
+          <li><strong>Aces</strong> may only be placed directly above a King.</li>
+          <li>You <strong>must play if you can</strong>; only pass when you genuinely cannot place a card.</li>
+          <li>Special: if you can play an <strong>Ace</strong>, you may then keep placing as many further cards as you're able to in the same turn.</li>
+          <li>First to empty their hand is the <strong>winner</strong>; play continues until a second empties their hand (<strong>runner-up</strong>). The round ends there — no 3rd or 4th place.</li>
+        </ul>
+        <h3>Winning</h3>
+        <p><strong>Lowest total score wins.</strong> Reosiet bonuses are negative, so doing well there pulls your score down — exactly what you want.</p>`
+    },
+    nl:{
+      subtitle:"Scoreteller · laagste wint",
+      players:"Spelers", howMany:"Hoeveel spelers?",
+      namesLabel:"Namen, met de klok mee (rechts naar links)",
+      settingsToggle:"⚙️ Puntinstellingen",
+      setTrick:"Per slag (geen slagen)", setHeart:"Per hart (geen harten)",
+      setQueen:"Per vrouw (geen vrouwen)", setKing:"Hartenheer",
+      setMoon:"Geen-slagen alles (alle 8)", reoWinLbl:"Reosiet winnaar", reoRunLbl:"Reosiet tweede",
+      settingsHint:"Standaardwaarden volgen de gebruikelijke huisregels. Negatieve getallen verlagen de score.",
+      startGame:"Start spel", rulesBtn:"📖 Regels — hoe te spelen",
+      scoreboard:"Scorebord", scores:"Punten", chosen:"Gekozen",
+      chooseGame:"Kies een spel", submitRound:"Ronde opslaan", backChoice:"← Terug naar spelkeuze",
+      undoRound:"↶ Ronde ongedaan", history:"Historie", endReset:"Spel beëindigen / reset",
+      rulesTitle:"REGELS", close:"Sluiten", cancel:"Annuleren", confirm:"Bevestigen",
+      player:"Speler", score:"Score", tapSeat:"Tik: zitvolgorde", tapPoints:"Tik: sorteer op punten",
+      thReoMand:"Verplichte Reosiet",
+      modes:{nohands:"Geen slagen",nohearts:"Geen harten",noqueens:"Geen vrouwen",noking:"Geen harten heer",reosiet:"Reosiet"},
+      kindNoun:{trick:"slagen",heart:"harten",queen:"vrouwen"},
+      seat:i=>`Speler ${i}`,
+      deckLine:(n,deck,h)=>`${n} spelers · kaarten ${deck} · ${h} harten in het spel.`,
+      needNames:"⚠ Vul voor elke plek een naam in.",
+      gameComplete:"Spel voltooid",
+      mainPhase:(a,b)=>`Hoofdfase · ronde <b>${a}</b> / ${b}`,
+      finalPhase:(a,b)=>`Slot-Reosiet · ronde <b>${a}</b> / ${b}`,
+      finalSub:"Slotfase — iedereen speelt Reosiet",
+      pickRemaining:n=>`Kies een van je resterende spellen (${n} over)`,
+      reoSmall:(w,r)=>`winnaar ${w} · tweede ${r}`,
+      winner:"Winnaar", winners:"Winnaars",
+      lowestScore:n=>`${n} punten — laagste score`,
+      chosenBy:name=>`gekozen door ${name}`,
+      whoKing:"Wie pakte de hartenheer?",
+      sliderHint:(kind,target)=>`Schuif het aantal ${kind} per speler — samen ${target}.`,
+      tally:target=>`Totaal <b id="tallyNum">0</b> / ${target}`,
+      reoEntryHint:"Kies de winnaar (1e met lege hand) en de tweede (2e).",
+      winnerLabel:v=>`Winnaar (${v})`, runnerLabel:v=>`Tweede (${v})`,
+      sweptMsg:name=>`<b>${name}</b> pakte alle 8 slagen. Kies hoe dit telt:`,
+      moonSelf:(name,v)=>`${name} −${v}`, moonOthers:v=>`Anderen +${v} elk`,
+      noRounds:"Nog geen rondes.", roundCol:"Ronde", totalRow:"Totaal",
+      undoConfirm:"Laatste opgeslagen ronde ongedaan maken?",
+      resetConfirm:"Spel beëindigen en alle spelers en scores wissen?",
+      cardsWord:"kaarten",
+      hints:(s,hearts)=>({
+        nohands:`${s.trick}/slag · alles ${s.moon}`,
+        nohearts:`${s.heart}/hart · ${hearts} harten`,
+        noqueens:`${s.queen}/vrouw · 4 vrouwen`,
+        noking:`${s.king} voor de H♥`,
+        reosiet:`win ${s.reoWin} · 2e ${s.reoRun}`
+      }),
+      rulesDescs:(cnt,hearts,s)=>({
+        nohands:`Elke slag die je wint = <b>${s.trick}</b> ptn. 8 slagen → ${s.trick*8} totaal. <em>Alles pakken:</em> als één speler <b>alle 8</b> slagen haalt, kiest die óf <b>${-s.moon}</b> voor zichzelf, óf <b>+${s.moon}</b> voor elke andere speler.`,
+        nohearts:`Elk hart dat je pakt = <b>${s.heart}</b> ptn. Met ${cnt} spelers zijn er <b>${hearts}</b> harten in het spel → ${s.heart*hearts} totaal.`,
+        noqueens:`Elke vrouw die je pakt = <b>${s.queen}</b> ptn. 4 vrouwen → ${s.queen*4} totaal.`,
+        noking:`De Hartenheer pakken = <b>${s.king}</b> ptn — één kaart, dus één speler krijgt de straf.`,
+        reosiet:`Een afgooironde. <b>Winnaar</b> (eerste met lege hand) krijgt <b>${s.reoWin}</b>, <b>tweede</b> krijgt <b>${s.reoRun}</b>, de rest 0. Deze verlagen je score.`
+      }),
+      rulesBody:(cnt,deck,hearts,s,modesHtml)=>`
+        <h3>Doel</h3>
+        <p>Reosiet is een slagenspel uit de <strong>Harten</strong>-familie, met een eigen draai. In de meeste rondes verzamel je strafpunten — en in Reosiet kun je punten <strong>aftrekken</strong>. De speler met het <strong>laagste</strong> totaal wint.</p>
+        <h3>Spelers &amp; delen</h3>
+        <p>${cnt} spelers, in een vaste volgorde met de klok mee (rechts naar links). Het kaartspel is zo groot dat iedereen 8 kaarten krijgt: <strong>${deck}</strong>. Elke ronde heeft precies <strong>8 slagen</strong> — meer spelers betekent simpelweg meer kaarten per slag.</p>
+        <h3>Verloop van een spel</h3>
+        <p>Als je aan de beurt bent (met de klok mee) kies je een van de vijf spellen die je nog niet hebt gespeeld. Als iedereen alle vijf heeft gespeeld, volgt een <strong>slotfase</strong> waarin iedereen nog één keer verplicht Reosiet speelt — ${cnt} × 6 = <strong>${cnt*6} rondes</strong> in totaal.</p>
+        <h3>De vijf spellen &amp; punten</h3>
+        <p style="color:var(--muted);font-size:0.8rem;margin-bottom:10px">De getoonde puntwaarden zijn je huidige instellingen — pas ze aan op het startscherm.</p>
+        ${modesHtml}
+        <h3>Een Reosiet-ronde spelen</h3>
+        <ul>
+          <li>De startende speler legt <strong>één kaart</strong>. De waarde daarvan wordt de openingswaarde voor <em>elke</em> kleur.</li>
+          <li>Met de klok mee <strong>open je een nieuwe kleur</strong> op die waarde, of je <strong>verlengt</strong> een kleur met een kaart één waarde hoger of lager dan het uiteinde van de rij. (Opener 10♥ → volgende speler mag 9♥ of B♥ spelen, of 10♦ / 10♣ / 10♠ openen.)</li>
+          <li><strong>Azen</strong> mogen alleen direct boven een Heer worden gelegd.</li>
+          <li>Je <strong>moet spelen als je kunt</strong>; passen mag alleen als je echt geen kaart kunt leggen.</li>
+          <li>Speciaal: als je een <strong>Aas</strong> kunt spelen, mag je daarna in dezelfde beurt nog zoveel mogelijk kaarten blijven leggen.</li>
+          <li>De eerste met een lege hand is de <strong>winnaar</strong>; het spel gaat door tot een tweede de hand leeg heeft (<strong>tweede</strong>). Daarna stopt de ronde — geen 3e of 4e plek.</li>
+        </ul>
+        <h3>Winnen</h3>
+        <p><strong>Laagste totaal wint.</strong> Reosiet-bonussen zijn negatief, dus goed spelen trekt je score omlaag — precies wat je wilt.</p>`
+    }
+  };
+  function T(){ return STR[LANG]; }
+  function modeName(k){ return STR[LANG].modes[k]; }
+  function applyI18n(){
+    document.documentElement.lang=LANG;
+    document.querySelectorAll("[data-i18n]").forEach(el=>{ const v=STR[LANG][el.getAttribute("data-i18n")]; if(typeof v==="string") el.textContent=v; });
+    document.querySelectorAll(".lang-btn").forEach(b=> b.classList.toggle("sel", b.dataset.lang===LANG));
+  }
+  function setLang(l){ if(l!=="en"&&l!=="nl") return; LANG=l; saveLang(); applyI18n(); render(); }
   const MODES=[
     {key:"nohands", name:"No hands",         desc:"no tricks"},
     {key:"nohearts",name:"No hearts",        desc:"avoid hearts"},
@@ -358,12 +547,12 @@
     [...$("countSeg").children].forEach(b=> b.classList.toggle("sel", +b.dataset.n===state.count));
     $("deckHint").style.color="";
     $("deckHint").textContent =
-      `${state.count} players · deck ${state.count===4?"7–A":state.count===5?"5–A":"3–A"} · ${heartsInPlay()} hearts in play.`;
+      T().deckLine(state.count, state.count===4?"7–A":state.count===5?"5–A":"3–A", heartsInPlay());
     const wrap=$("nameInputs");
     wrap.innerHTML="";
     for(let i=0;i<state.count;i++){
       const inp=document.createElement("input");
-      inp.type="text"; inp.maxLength=18; inp.placeholder=`Seat ${i+1} (player ${i+1})`;
+      inp.type="text"; inp.maxLength=18; inp.placeholder=T().seat(i+1);
       inp.value = state.players[i]? state.players[i].name : "";
       inp.addEventListener("input",()=>{ state.players[i]={id:state.players[i]?state.players[i].id:("p"+i), name:inp.value}; });
       wrap.appendChild(inp);
@@ -372,7 +561,7 @@
 
   function startGame(){
     const names=[...$("nameInputs").children].map(i=>i.value.trim());
-    if(names.some(n=>!n)){ const h=$("deckHint"); h.textContent="⚠ Please enter a name for every seat."; h.style.color="var(--red)"; return; }
+    if(names.some(n=>!n)){ const h=$("deckHint"); h.textContent=T().needNames; h.style.color="var(--red)"; return; }
     state.players=names.map((n,i)=>({id:"p"+i,name:n}));
     state.settings={
       trick:num($("set_trick").value,10), heart:num($("set_heart").value,10),
@@ -398,15 +587,16 @@
     const r = sbSort==="seat" ? withTotals
             : sbSort==="desc" ? [...withTotals].sort((a,b)=>b.total-a.total)
             : [...withTotals].sort((a,b)=>a.total-b.total);
+    const L=T();
     const head=`<tr>
-      <th class="sb-name-h" title="Tap: seating order">Player</th>
-      <th title="No hands"><span class="sb-ico">${MODE_ICON.nohands}</span></th>
-      <th title="No hearts"><span class="sb-ico">${MODE_ICON.nohearts}</span></th>
-      <th title="No queens"><span class="sb-ico">${MODE_ICON.noqueens}</span></th>
-      <th title="No king of hearts"><span class="sb-ico">${MODE_ICON.noking}</span></th>
-      <th title="Reosiet"><span class="sb-ico">${MODE_ICON.reosiet}</span></th>
-      <th title="Mandatory Reosiet"><span class="sb-ico mand">${MODE_ICON.reosiet}<span class="mand-star">★</span></span></th>
-      <th class="sb-score-h" title="Tap: sort by points">Score</th>
+      <th class="sb-name-h" title="${esc(L.tapSeat)}">${esc(L.player)}</th>
+      <th title="${esc(modeName('nohands'))}"><span class="sb-ico">${MODE_ICON.nohands}</span></th>
+      <th title="${esc(modeName('nohearts'))}"><span class="sb-ico">${MODE_ICON.nohearts}</span></th>
+      <th title="${esc(modeName('noqueens'))}"><span class="sb-ico">${MODE_ICON.noqueens}</span></th>
+      <th title="${esc(modeName('noking'))}"><span class="sb-ico">${MODE_ICON.noking}</span></th>
+      <th title="${esc(modeName('reosiet'))}"><span class="sb-ico">${MODE_ICON.reosiet}</span></th>
+      <th title="${esc(L.thReoMand)}"><span class="sb-ico mand">${MODE_ICON.reosiet}<span class="mand-star">★</span></span></th>
+      <th class="sb-score-h" title="${esc(L.tapPoints)}">${esc(L.score)}</th>
     </tr>`;
     const rows=r.map(p=>{
       const leader = p.total===low && state.history.length>0;
@@ -430,18 +620,18 @@
     state.finished=true;
     const r=ranked(); const low=r[0].total; const winners=r.filter(p=>p.total===low);
     area.innerHTML=`<div class="winner-banner">
-      <div class="ww">🏆 ${winners.length>1?"Winners":"Winner"} 🏆</div>
+      <div class="ww">🏆 ${winners.length>1?T().winners:T().winner} 🏆</div>
       <div class="wn">${winners.map(w=>esc(w.name)).join(" & ")}</div>
-      <div class="ws">${low} points — lowest score</div></div>`;
+      <div class="ws">${T().lowestScore(low)}</div></div>`;
   }
 
   function renderFlow(){
     const ph=phase();
     $("phaseBadge").innerHTML = ph==="done"
-      ? `Game complete`
+      ? T().gameComplete
       : ph==="main"
-        ? `Main phase · round <b>${mainRoundsDone()+1}</b> / ${mainRoundsTotal()}`
-        : `Final Reosiet · round <b>${finalRoundsDone()+1}</b> / ${finalRoundsTotal()}`;
+        ? T().mainPhase(mainRoundsDone()+1, mainRoundsTotal())
+        : T().finalPhase(finalRoundsDone()+1, finalRoundsTotal());
 
     if(ph==="done"){ $("pickPanel").classList.add("hidden"); $("entryPanel").classList.add("hidden"); return; }
 
@@ -455,17 +645,17 @@
     if(ph==="final"){
       const picker=state.players[finalPickerIndex()];
       $("pickerName").textContent=esc(picker.name);
-      $("pickerSub").textContent="Final phase — everyone plays Reosiet";
-      grid.innerHTML=`<button class="mode-btn reo full" data-mode="reosiet"><span class="mb-ico">${MODE_ICON.reosiet}</span><span class="mb-txt">Reosiet<small>winner ${state.settings.reoWin} · runner-up ${state.settings.reoRun}</small></span></button>`;
+      $("pickerSub").textContent=T().finalSub;
+      grid.innerHTML=`<button class="mode-btn reo full" data-mode="reosiet"><span class="mb-ico">${MODE_ICON.reosiet}</span><span class="mb-txt">${modeName('reosiet')}<small>${T().reoSmall(state.settings.reoWin,state.settings.reoRun)}</small></span></button>`;
     }else{
       const picker=state.players[currentPickerIndex()];
       const played=modesPlayedBy(picker.id);
       $("pickerName").textContent=esc(picker.name);
-      $("pickerSub").textContent=`Pick one of your remaining games (${5-played.size} left)`;
+      $("pickerSub").textContent=T().pickRemaining(5-played.size);
       grid.innerHTML=MODES.map(m=>{
         const done=played.has(m.key);
         const cls="mode-btn"+(done?" played":"")+(m.key==="reosiet"?" reo full":"");
-        return `<button class="${cls}" data-mode="${m.key}" ${done?"disabled":""}><span class="mb-ico">${MODE_ICON[m.key]}</span><span class="mb-txt">${m.name}<small>${modeHint(m.key)}</small></span></button>`;
+        return `<button class="${cls}" data-mode="${m.key}" ${done?"disabled":""}><span class="mb-ico">${MODE_ICON[m.key]}</span><span class="mb-txt">${modeName(m.key)}<small>${modeHint(m.key)}</small></span></button>`;
       }).join("");
     }
     grid.querySelectorAll("[data-mode]").forEach(b=>{
@@ -474,14 +664,7 @@
   }
 
   function modeHint(key){
-    const s=state.settings;
-    switch(key){
-      case "nohands": return `${s.trick}/trick · sweep ${s.moon}`;
-      case "nohearts":return `${s.heart}/heart · ${heartsInPlay()} hearts`;
-      case "noqueens":return `${s.queen}/queen · 4 queens`;
-      case "noking":  return `${s.king} for the K♥`;
-      case "reosiet": return `win ${s.reoWin} · 2nd ${s.reoRun}`;
-    }
+    return T().hints(state.settings, heartsInPlay())[key];
   }
 
   function choose(mode, ph){
@@ -496,13 +679,13 @@
     const {mode}=state.pending;
     const m=MODES.find(x=>x.key===mode);
     const picker=state.players.find(pl=>pl.id===state.pending.pickerId);
-    $("entryTitle").innerHTML=`<span class="entry-ico">${MODE_ICON[mode]}</span>${esc(m.name)}<span class="entry-by">chosen by ${esc(picker.name)}</span>`;
+    $("entryTitle").innerHTML=`<span class="entry-ico">${MODE_ICON[mode]}</span>${esc(modeName(mode))}<span class="entry-by">${T().chosenBy(esc(picker.name))}</span>`;
     const body=$("entryBody");
 
     if(mode==="nohands")      body.innerHTML=sliderEntry("trick",8);
     else if(mode==="nohearts")body.innerHTML=sliderEntry("heart",heartsInPlay());
     else if(mode==="noqueens")body.innerHTML=sliderEntry("queen",4);
-    else if(mode==="noking")  body.innerHTML=pickOneEntry("Who took the K♥?");
+    else if(mode==="noking")  body.innerHTML=pickOneEntry(T().whoKing);
     else if(mode==="reosiet") body.innerHTML=reosietEntry();
 
     wireEntry(mode);
@@ -516,8 +699,9 @@
         <input type="range" class="sld" min="0" max="${target}" value="0" step="1">
         <span class="sld-val">0</span>
       </div>`).join("");
-    return `<p class="hint" style="margin-bottom:16px">Slide each player's ${kind} count — must total ${target}.</p>${rows}
-      <p class="tally" id="tally">Total <b id="tallyNum">0</b> / ${target}</p>
+    const kindNoun=T().kindNoun[kind]||kind;
+    return `<p class="hint" style="margin-bottom:16px">${T().sliderHint(kindNoun,target)}</p>${rows}
+      <p class="tally" id="tally">${T().tally(target)}</p>
       <div id="moonSlot"></div>`;
   }
 
@@ -529,10 +713,10 @@
   }
 
   function reosietEntry(){
-    return `<p class="hint" style="margin-bottom:14px">Pick the winner (1st to empty their hand) and the runner-up (2nd).</p>
-      <label style="margin-top:4px">Winner (${state.settings.reoWin})</label>
+    return `<p class="hint" style="margin-bottom:14px">${T().reoEntryHint}</p>
+      <label style="margin-top:4px">${T().winnerLabel(state.settings.reoWin)}</label>
       <div class="pick-row" id="reoWin">${state.players.map(p=>`<button data-pid="${p.id}">${esc(p.name)}</button>`).join("")}</div>
-      <label style="margin-top:8px">Runner-up (${state.settings.reoRun})</label>
+      <label style="margin-top:8px">${T().runnerLabel(state.settings.reoRun)}</label>
       <div class="pick-row" id="reoRun">${state.players.map(p=>`<button data-pid="${p.id}">${esc(p.name)}</button>`).join("")}</div>`;
   }
 
@@ -579,10 +763,10 @@
           const pid=sweeper.dataset.pid, pn=state.players.find(p=>p.id===pid).name;
           if(slot.dataset.pid!==pid){
             slot.dataset.pid=pid; entrySel.moon=null;
-            slot.innerHTML=`<div class="moon-box"><p><b>${esc(pn)}</b> swept all 8 tricks. Choose how to score it:</p>
+            slot.innerHTML=`<div class="moon-box"><p>${T().sweptMsg(esc(pn))}</p>
               <div class="pick-row" id="moonPick">
-                <button data-moon="self">${esc(pn)} −${state.settings.moon}</button>
-                <button data-moon="others">Others +${state.settings.moon} each</button>
+                <button data-moon="self">${T().moonSelf(esc(pn),state.settings.moon)}</button>
+                <button data-moon="others">${T().moonOthers(state.settings.moon)}</button>
               </div></div>`;
             $("moonPick").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
               $("moonPick").querySelectorAll("button").forEach(x=>x.classList.remove("sel"));
@@ -625,7 +809,7 @@
   function undo(){
     if(state.pending){ state.pending=null; save(); render(); return; }
     if(state.history.length===0) return;
-    askConfirm("Undo the last submitted round?",()=>{
+    askConfirm(T().undoConfirm,()=>{
       state.history.pop(); state.finished=false;
       save(); render();
     });
@@ -633,16 +817,16 @@
 
   function renderHistory(){
     const area=$("historyArea");
-    if(state.history.length===0){ area.innerHTML='<p class="hint" style="text-align:center">No rounds yet.</p>'; return; }
-    let head="<tr><th class='rh'>Round</th>"+state.players.map(p=>`<th>${esc(p.name)}</th>`).join("")+"</tr>";
+    if(state.history.length===0){ area.innerHTML=`<p class="hint" style="text-align:center">${T().noRounds}</p>`; return; }
+    let head="<tr><th class='rh'>"+esc(T().roundCol)+"</th>"+state.players.map(p=>`<th>${esc(p.name)}</th>`).join("")+"</tr>";
     let body=state.history.map((r,i)=>{
       const m=MODES.find(x=>x.key===r.mode);
       const pk=state.players.find(p=>p.id===r.picker);
-      const tag=(r.phase==="final"?"⊛ ":"")+m.name+(pk?` · ${esc(pk.name)}`:"");
+      const tag=(r.phase==="final"?"⊛ ":"")+modeName(r.mode)+(pk?` · ${esc(pk.name)}`:"");
       return "<tr><td class='rh'>"+(i+1)+". "+tag+"</td>"+
         state.players.map(p=>{ const v=r.scores[p.id]||0; const c=v<0?"neg":(v>0?"pos":""); return `<td class="${c}">${v>0?"+":""}${v}</td>`; }).join("")+"</tr>";
     }).join("");
-    let totals="<tr><td class='rh'><b>Total</b></td>"+state.players.map(p=>`<td><b>${totalFor(p.id)}</b></td>`).join("")+"</tr>";
+    let totals="<tr><td class='rh'><b>"+esc(T().totalRow)+"</b></td>"+state.players.map(p=>`<td><b>${totalFor(p.id)}</b></td>`).join("")+"</tr>";
     area.innerHTML=`<table class="hist">${head}${body}${totals}</table>`;
   }
 
@@ -650,45 +834,15 @@
     const s=(state&&state.settings)?state.settings:DEFAULT_SETTINGS;
     const cnt=(state&&state.count)?state.count:4;
     const hearts=cnt*2;
-    const deck=cnt===4?"7–A (32 cards)":cnt===5?"5–A (40 cards)":"3–A (48 cards)";
-    const descs={
-      nohands:`Every trick (hand) you win = <b>${s.trick}</b> pts. 8 tricks → ${s.trick*8} total. <em>Shoot the moon:</em> if one player takes <b>all 8</b> tricks, they choose either <b>${-s.moon}</b> for themselves, or <b>+${s.moon}</b> for every other player.`,
-      nohearts:`Every heart you take = <b>${s.heart}</b> pts. With ${cnt} players that's <b>${hearts}</b> hearts in play → ${s.heart*hearts} total.`,
-      noqueens:`Every queen you take = <b>${s.queen}</b> pts. 4 queens → ${s.queen*4} total.`,
-      noking:`Taking the King of Hearts = <b>${s.king}</b> pts — a single card, so one player takes the hit.`,
-      reosiet:`A card-shedding round. <b>Winner</b> (first to empty their hand) scores <b>${s.reoWin}</b>, <b>runner-up</b> (second) scores <b>${s.reoRun}</b>, everyone else 0. These reduce your score.`
-    };
-    const modesHtml=MODES.map(m=>`<div class="rules-mode"><span class="ic">${MODE_ICON[m.key]}</span><span class="tx"><b>${m.name}</b><br>${descs[m.key]}</span></div>`).join("");
-    $("rulesBody").innerHTML=`
-      <h3>Goal</h3>
-      <p>Reosiet is a trick-taking game in the <strong>Hearts</strong> family, with a family twist. You collect penalty points in most rounds — and can <strong>subtract</strong> points in Reosiet. The player with the <strong>lowest</strong> total at the end wins.</p>
-
-      <h3>Players &amp; dealing</h3>
-      <p>${cnt} players, seated in a fixed clockwise order (right to left). The deck is sized so everyone gets 8 cards: <strong>${deck}</strong>. Every round has exactly <strong>8 tricks</strong> — more players just means more cards per trick.</p>
-
-      <h3>How a game runs</h3>
-      <p>On your turn (clockwise) you choose one of the five games you haven't played yet. Once everyone has played all five, a <strong>final phase</strong> has everyone play Reosiet one more time — ${cnt} × 6 = <strong>${cnt*6} rounds</strong> total.</p>
-
-      <h3>The five games &amp; scoring</h3>
-      <p style="color:var(--muted);font-size:0.8rem;margin-bottom:10px">Point values shown are your current settings — adjust them on the start screen.</p>
-      ${modesHtml}
-
-      <h3>Playing a Reosiet round</h3>
-      <ul>
-        <li>The starting player lays down <strong>one card</strong>. Its rank becomes the opening rank for <em>every</em> suit.</li>
-        <li>Clockwise, on your turn you either <strong>open a new suit</strong> at that rank, or <strong>extend</strong> a suit with a card one rank above or below the end of its run. (Opener 10♥ → next player may play 9♥ or J♥, or open 10♦ / 10♣ / 10♠.)</li>
-        <li><strong>Aces</strong> may only be placed directly above a King.</li>
-        <li>You <strong>must play if you can</strong>; only pass when you genuinely cannot place a card.</li>
-        <li>Special: if you can play an <strong>Ace</strong>, you may then keep placing as many further cards as you're able to in the same turn.</li>
-        <li>First to empty their hand is the <strong>winner</strong>; play continues until a second empties their hand (<strong>runner-up</strong>). The round ends there — no 3rd or 4th place.</li>
-      </ul>
-
-      <h3>Winning</h3>
-      <p><strong>Lowest total score wins.</strong> Reosiet bonuses are negative, so doing well there pulls your score down — exactly what you want.</p>`;
+    const cw=T().cardsWord;
+    const deck=cnt===4?`7–A (32 ${cw})`:cnt===5?`5–A (40 ${cw})`:`3–A (48 ${cw})`;
+    const descs=T().rulesDescs(cnt,hearts,s);
+    const modesHtml=MODES.map(m=>`<div class="rules-mode"><span class="ic">${MODE_ICON[m.key]}</span><span class="tx"><b>${modeName(m.key)}</b><br>${descs[m.key]}</span></div>`).join("");
+    $("rulesBody").innerHTML=T().rulesBody(cnt,deck,hearts,s,modesHtml);
   }
 
   function resetGame(){
-    askConfirm("End the game and clear all players and scores?",()=>{
+    askConfirm(T().resetConfirm,()=>{
       state=freshState(); try{localStorage.removeItem(STORE);}catch(e){}
       render();
     });
@@ -722,9 +876,11 @@
   $("confirmNo").addEventListener("click",()=>{ $("confirmOverlay").classList.add("hidden"); confirmCb=null; });
   $("confirmOverlay").addEventListener("click",e=>{ if(e.target===$("confirmOverlay")){ $("confirmOverlay").classList.add("hidden"); confirmCb=null; } });
 
+  $("langBar").addEventListener("click",e=>{ const b=e.target.closest(".lang-btn"); if(!b) return; setLang(b.dataset.lang); });
+
   // ---- init ----
-  load(); if(!state) state=freshState();
-  render();
+  loadLang(); load(); if(!state) state=freshState();
+  applyI18n(); render();
 })();
 </script>
 </body>

@@ -4,7 +4,7 @@ A single-file, offline-friendly score tracker for **Reosiet** — a family card 
 
 > **Goal of the game:** finish with the **lowest** total score.
 
-_Current version: **1.1**_
+_Current version: **1.2**_
 
 ---
 
@@ -19,6 +19,7 @@ _Current version: **1.1**_
   - Toggle between **Scores** (per-game points) and **Chosen** (a check for games already played).
   - Tap **Player** to sort by seating order; tap **Score** to sort by points (high↔low).
 - **Round history**, **undo**, and an in-app **Rules** page generated from the current settings.
+- **Bilingual (English / Dutch)** — flag buttons at the bottom switch the entire interface, including the Rules page, between English and Dutch. The choice is remembered between visits.
 - **Persistent** — everything is saved to `localStorage`, so closing or refreshing the page never loses a game in progress.
 - **Casino felt theme** with hand-tuned, inline-SVG card icons.
 
@@ -123,11 +124,29 @@ Tweakable at the start of every game (defaults shown):
 
 ---
 
+## Languages
+
+The app ships in **English** and **Dutch**. Two flag buttons at the bottom of the page (a UK and a Dutch flag, drawn as inline SVG so they render identically everywhere) switch the whole interface live — no reload, and a game in progress keeps all its scores. The selected language is saved separately from the game data, so the app reopens in whatever language you last used.
+
+Dutch game names:
+
+| English | Dutch |
+|---------|-------|
+| No hands | Geen slagen |
+| No hearts | Geen harten |
+| No queens | Geen vrouwen |
+| No king of hearts | Geen harten heer |
+| Reosiet | Reosiet *(unchanged — international)* |
+
+The No-hands sweep is called **"alles"** in Dutch, and the King of Hearts is the **Hartenheer** (shown as H♥).
+
+---
+
 ## Tech notes
 
 - **One file.** All HTML, CSS (`<style>`), and JavaScript (a single IIFE) live in `reosiet-tracker.html`.
 - **No dependencies, no build, no network.** Plain vanilla JS; all icons are inline SVG.
-- **Persistence** via `localStorage` under the key `reosiet_tracker_v1`.
+- **Persistence** via `localStorage`: game state under `reosiet_tracker_v1`, and the language choice under `reosiet_lang`.
 - **Confirmations** use a small in-app modal rather than the browser's native `confirm()`/`alert()` (those are blocked in some embedded/sandboxed contexts).
 - Tested in mobile and desktop browsers.
 
