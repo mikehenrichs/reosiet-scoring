@@ -1,0 +1,71 @@
+# CLAUDE.md
+
+Guidance for Claude (or any AI assistant) working on this repository.
+
+## What this is
+
+A single-file score tracker for the family card game **Reosiet** (a *Hearts* variant). The entire application is `reosiet-tracker.html`. There is **no build system, no package manager, no framework, and no network access** — it is intended to run by opening the file directly in a browser, including offline and from a phone home screen.
+
+When making changes, **preserve these properties**. Do not introduce a bundler, npm dependencies, external script/CDN tags, or split the app into multiple files unless explicitly asked.
+
+## File layout
+
+Everything lives in `reosiet-tracker.html`:
+
+- `<style>` — all CSS, using CSS custom properties (`:root`) for the casino/felt theme.
+- Markup — two main screens (`#setupScreen`, `#gameScreen`) plus two overlays (`#rulesOverlay`, `#confirmOverlay`).
+- `<script>` — one IIFE (`(function(){ ... })()`) holding all logic. No globals leak.
+
+## How the code is organized (inside the IIFE)
+
+- **State**: a single `state` object (`freshState()`), persisted to `localStorage` under `reosiet_tracker_v1` via `save()` / `load()`.
+  - `state.history` is the source of truth: an array of round records `{ picker, mode, phase, scores:{playerId:delta}, label }`.
+  - `state.players` is `[{id, name}]` in **seating order**.
+  - `state.settings` holds the (configurable) point values.
+- **UI-only variables** (not persisted): `sbView` (`"scores"|"chosen"`), `sbSort` (`"asc"|"desc"|"seat"`).
+- **Phase / round helpers**: `phase()` returns `"main" | "final" | "done"`; round counts derive from `state.count`.
+- **Render functions**: `render()` is the top-level dispatcher; it calls `renderSetup`, `renderScoreboard`, `renderWinner`, `renderFlow`, `renderHistory`, `renderRules`. The pattern is *recompute derived values from `state` on every render* — never store derived totals.
+- **Scoring entry**: `renderEntry()` builds a per-mode form; `updateEntryState()` validates and enables/disables Submit; `submitEntry()` writes a round into `state.history`.
+- **Icons**: inline SVG strings (`handsFan`, `heartsFan`, `reoStack`, and the `ICON` map) referenced by `MODE_ICON`. All card icons share the cream face `#fbf5e6` + red border `#b23a33` look.
+
+## Domain rules that must stay correct
+
+These are the actual game rules — breaking them silently corrupts scoring:
+
+- A full game is `players × 6` rounds: each player picks all **5** games once (main phase), then **1** mandatory Reosiet each (final phase).
+- Each round has exactly **8 tricks**. Hearts in play `= players × 2`; there are always **4 queens** and **1 K♥**.
+- Default scoring: trick `10`, heart `10`, queen `25`, K♥ `50`, sweep `80`, Reosiet winner `-100`, runner-up `-50`. All read from `state.settings`, never hard-coded at the point of scoring.
+- **No hands sweep ("shoot the moon")** applies only to No hands: if one player takes all 8 tricks they choose `−sweep` for themselves *or* `+sweep` for every other player.
+- The `×`-style scoring of Flip 7 does **not** apply here — different game; don't confuse the two trackers.
+- Lowest total wins. Ties at the top share the win (`renderWinner` lists all players at the minimum total).
+- The six scoreboard columns (4 avoidance games + Reosiet `main` + Reosiet `final`) partition all rounds, so they always sum to a player's Score. Keep that invariant if you touch `modeTotal` / `cellFor`.
+
+## Conventions & gotchas
+
+- **No native dialogs.** Use the in-app `askConfirm(message, onConfirm)` helper, not `confirm()`/`alert()` — native modals are suppressed in sandboxed/embedded contexts and made the Reset button appear "dead." Inline messages (e.g. the missing-name warning) update the DOM instead of alerting.
+- **No `localStorage` assumptions beyond the one key.** Wrap storage access in try/catch (already done) so the app still runs where storage is unavailable.
+- **Re-render, don't mutate the DOM piecemeal.** Most handlers update `state` (or a UI var) then call the relevant `render*` function.
+- **Escape user text** with `esc()` whenever interpolating player names into HTML.
+- **Icons are SVG strings**; to add/adjust an icon, edit the relevant constant and keep the shared cream/red card styling for visual consistency.
+
+## Testing
+
+There is no test framework. Validate changes by:
+
+1. **Syntax-check the JS** without running a browser:
+   ```bash
+   awk '/^<script>/{f=1;next} /^<\/script>/{f=0} f' reosiet-tracker.html > /tmp/reo.js && node --check /tmp/reo.js
+   ```
+2. **Open the file in a browser** and play through: add players, run a few rounds of each mode (including a No-hands sweep), reach the end, and confirm the winner banner, Undo, the Scores/Chosen toggle, header sorting, the Rules page, and Reset all behave.
+3. Sanity-check scoring logic (e.g. that columns sum to the total, sweep math, phase transitions) with a small standalone Node script mirroring the relevant functions if the change is logic-heavy.
+
+## Common tasks
+
+- **Change a default point value** → `DEFAULT_SETTINGS`, the matching `value="..."` on the settings input, and the fallback in `startGame()`'s `num(...)` call. Keep all three in sync.
+- **Adjust an icon** → edit the SVG constant (`handsFan`, `heartsFan`, `reoStack`, or an `ICON.*` entry); it propagates to the game-choice buttons, scoreboard headers, entry titles, and rules page automatically via `MODE_ICON`.
+- **Tweak the theme** → edit the CSS variables in `:root`.
+- **Add a new configurable rule** → extend `DEFAULT_SETTINGS`, add a settings input, read it in `startGame()`, and use `state.settings` wherever it scores.
+
+## Out of scope (unless asked)
+
+Adding frameworks, build tooling, external assets, analytics, or multi-file structure. The value of this project is that it is one portable, offline HTML file.
