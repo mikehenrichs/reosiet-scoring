@@ -1,8 +1,10 @@
-# Reosiet Scoring
+# Reosiet Score Tracker
 
 A single-file, offline-friendly score tracker for **Reosiet** — a family card game in the *Hearts* family, with a twist. Built as one self-contained `reosiet-tracker.html` page: no build step, no dependencies, no server. Open it in any modern mobile or desktop browser and start scoring.
 
 > **Goal of the game:** finish with the **lowest** total score.
+
+_Current version: **1.1**_
 
 ---
 
@@ -27,7 +29,7 @@ A single-file, offline-friendly score tracker for **Reosiet** — a family card 
 1. Download / clone this repo.
 2. Open `reosiet-tracker.html` in a browser. That's it.
 
-### Host it on GitHub Pages (optional)
+### Host it on GitHub Pages
 
 GitHub Pages serves `index.html` by default, so the easiest path is to copy the file:
 
@@ -35,7 +37,37 @@ GitHub Pages serves `index.html` by default, so the easiest path is to copy the 
 cp reosiet-tracker.html index.html
 ```
 
-Then enable **Settings → Pages → Deploy from branch** for your repo, and the app will be live at `https://<you>.github.io/<repo>/`. Add it to your phone's home screen for one-tap access.
+Then enable **Settings → Pages → Deploy from branch** (`main`, `/root`) for your repo, and the app will be live at `https://<you>.github.io/<repo>/`.
+
+**Upload the icon files alongside `index.html`** (at the repo root) so the browser-tab and home-screen icons work — they are referenced with relative paths:
+
+```
+index.html
+favicon.svg
+favicon.ico
+apple-touch-icon.png
+icon-192.png
+icon-512.png
+site.webmanifest
+```
+
+### Custom domain (optional)
+
+To serve the app from an apex domain such as `reosiet.nl`:
+
+1. In **Settings → Pages → Custom domain**, set `reosiet.nl` (this writes a `CNAME` file to the repo root — keep it).
+2. At your DNS provider, point the apex domain to GitHub's Pages IPs:
+   - **A** records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - (optional) **AAAA** records for `@` → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
+   - (optional) **CNAME** `www` → `@`
+3. Once the DNS check passes, tick **Enforce HTTPS**.
+
+### Add to a phone home screen
+
+- **iOS (Safari):** open the site → Share → **Add to Home Screen**.
+- **Android (Chrome):** you'll get an install / Add to Home Screen prompt (driven by `site.webmanifest`).
+
+The app icon (a stylized version of the in-app Reosiet card-fan motif) and the standalone display mode come from `site.webmanifest` and the PNG icons.
 
 ---
 
@@ -104,10 +136,18 @@ Tweakable at the start of every game (defaults shown):
 ## Repo contents
 
 ```
-reosiet-tracker.html   # the entire app
+reosiet-tracker.html   # the entire app (copy to index.html for GitHub Pages)
+favicon.svg            # primary browser-tab icon (vector)
+favicon.ico            # 16/32/48px tab-icon fallback
+apple-touch-icon.png   # 180×180 iOS home-screen icon
+icon-192.png           # PWA / Android icon
+icon-512.png           # PWA / Android icon
+site.webmanifest       # web app manifest (name, theme, icons)
 README.md              # this file
 CLAUDE.md              # guidance for AI assistants working on the code
 ```
+
+The icon files are static assets used only for the browser tab and home-screen install; the app itself remains a single self-contained HTML file (the in-page logo also uses an inline copy of the icon, so the app still renders fully on its own).
 
 ---
 

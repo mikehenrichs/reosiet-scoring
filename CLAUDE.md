@@ -16,6 +16,8 @@ Everything lives in `reosiet-tracker.html`:
 - Markup — two main screens (`#setupScreen`, `#gameScreen`) plus two overlays (`#rulesOverlay`, `#confirmOverlay`).
 - `<script>` — one IIFE (`(function(){ ... })()`) holding all logic. No globals leak.
 
+The page also renders the app logo in the `.logo-banner` using an **inline** copy of the elaborate icon SVG, so the app still displays fully on its own. Separately, the repo ships static icon assets for the browser tab and home-screen install — `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, and `site.webmanifest` — referenced from `<head>` with relative paths. These are **not** required for the app to function; they only need to sit next to `index.html` when hosted. All icon art derives from the Reosiet card-fan motif and uses the same felt/gold/cream/red palette as `:root`.
+
 ## How the code is organized (inside the IIFE)
 
 - **State**: a single `state` object (`freshState()`), persisted to `localStorage` under `reosiet_tracker_v1` via `save()` / `load()`.
@@ -26,7 +28,7 @@ Everything lives in `reosiet-tracker.html`:
 - **Phase / round helpers**: `phase()` returns `"main" | "final" | "done"`; round counts derive from `state.count`.
 - **Render functions**: `render()` is the top-level dispatcher; it calls `renderSetup`, `renderScoreboard`, `renderWinner`, `renderFlow`, `renderHistory`, `renderRules`. The pattern is *recompute derived values from `state` on every render* — never store derived totals.
 - **Scoring entry**: `renderEntry()` builds a per-mode form; `updateEntryState()` validates and enables/disables Submit; `submitEntry()` writes a round into `state.history`.
-- **Icons**: inline SVG strings (`handsFan`, `heartsFan`, `reoStack`, and the `ICON` map) referenced by `MODE_ICON`. All card icons share the cream face `#fbf5e6` + red border `#b23a33` look.
+- **Icons**: inline SVG strings (`handsFan`, `heartsFan`, `reoFan`, and the `ICON` map) referenced by `MODE_ICON`. All card icons share the cream face `#fbf5e6` + red border `#b23a33` look. The shared `heartPath` constant **must be declared before the `ICON` object** — it is interpolated into `ICON.kingheart` (and the `heartsFan` icon), so declaring it later throws a temporal-dead-zone `ReferenceError` and breaks the whole IIFE.
 
 ## Domain rules that must stay correct
 
@@ -62,7 +64,7 @@ There is no test framework. Validate changes by:
 ## Common tasks
 
 - **Change a default point value** → `DEFAULT_SETTINGS`, the matching `value="..."` on the settings input, and the fallback in `startGame()`'s `num(...)` call. Keep all three in sync.
-- **Adjust an icon** → edit the SVG constant (`handsFan`, `heartsFan`, `reoStack`, or an `ICON.*` entry); it propagates to the game-choice buttons, scoreboard headers, entry titles, and rules page automatically via `MODE_ICON`.
+- **Adjust an icon** → edit the SVG constant (`handsFan`, `heartsFan`, `reoFan`, or an `ICON.*` entry); it propagates to the game-choice buttons, scoreboard headers, entry titles, and rules page automatically via `MODE_ICON`. If you change the Reosiet motif and want the favicon/app-icon set to match, regenerate the static icon assets from the same artwork and keep the `:root` palette.
 - **Tweak the theme** → edit the CSS variables in `:root`.
 - **Add a new configurable rule** → extend `DEFAULT_SETTINGS`, add a settings input, read it in `startGame()`, and use `state.settings` wherever it scores.
 

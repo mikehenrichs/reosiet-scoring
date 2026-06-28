@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b5e31">
 <title>Reosiet Score Tracker</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <style>
   :root{
     --bg1:#0c7a40; --bg2:#063b20; --panel:#0b5e31; --panel2:#084526;
@@ -23,9 +27,11 @@
       linear-gradient(160deg,var(--bg1),var(--bg2));
     background-attachment:fixed;color:var(--text);min-height:100vh;padding:16px 14px 40px;max-width:560px;margin:0 auto;
   }
-  .logo-banner{background:var(--cream2);border:2px solid var(--gold-deep);border-radius:14px;
-    box-shadow:inset 0 0 0 2px rgba(199,154,54,0.35),0 6px 16px rgba(0,0,0,0.3);padding:10px 18px 12px;text-align:center;margin:2px 0 6px;}
-  .logo{font-weight:900;font-size:2.1rem;letter-spacing:2px;color:var(--gold);-webkit-text-stroke:2px var(--red-deep);paint-order:stroke fill;text-shadow:2px 2px 0 rgba(178,58,51,0.25);line-height:1;}
+  .logo-banner{padding:8px 0 10px;text-align:center;margin:2px 0 6px;
+    display:flex;align-items:center;justify-content:center;gap:13px;}
+  .logo-mark{width:48px;height:48px;flex-shrink:0;display:inline-flex;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.28));}
+  .logo-mark svg{width:100%;height:100%;display:block;}
+  .logo{font-weight:900;font-size:2.1rem;letter-spacing:2px;color:#ffffff;-webkit-text-fill-color:#ffffff;-webkit-text-stroke:2px var(--red-deep);paint-order:stroke fill;text-shadow:2px 2px 0 rgba(178,58,51,0.25);line-height:1;}
   .subtitle{text-align:center;color:var(--muted);font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;margin:0 0 18px;font-weight:700;}
 
   .panel{background:var(--panel);border:2px solid var(--gold-deep);border-radius:14px;
@@ -52,7 +58,6 @@
   .hint{font-size:0.78rem;color:var(--muted);margin:6px 0 0;}
   .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
   .settings-grid .full{grid-column:1/-1;}
-  .settings-toggle{background:none;border:none;color:var(--gold);width:100%;text-align:left;padding:0;font-size:0.9rem;font-weight:700;text-decoration:underline;}
   .settings-body{display:none;margin-top:12px;}.settings-body.open{display:block;}
 
   .badge{text-align:center;font-size:0.82rem;color:var(--muted);margin-bottom:12px;letter-spacing:1px;text-transform:uppercase;}
@@ -154,7 +159,7 @@
 </style>
 </head>
 <body>
-  <div class="logo-banner"><span class="logo">REOSIET</span></div>
+  <div class="logo-banner"><span class="logo-mark"><svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs> <radialGradient id="felt" cx="50%" cy="40%" r="72%"> <stop offset="0%" stop-color="#13934f"/><stop offset="55%" stop-color="#0c7a40"/> <stop offset="100%" stop-color="#063b20"/> </radialGradient> <radialGradient id="spot" cx="50%" cy="44%" r="42%"> <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/> <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/> </radialGradient> <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"> <stop offset="0%" stop-color="#f6df8f"/><stop offset="48%" stop-color="#edc961"/> <stop offset="100%" stop-color="#bd9430"/> </linearGradient> <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"> <stop offset="0%" stop-color="#fffaf0"/><stop offset="100%" stop-color="#f3e8cf"/> </linearGradient> </defs><rect x="0" y="0" width="512" height="512" rx="100" fill="url(#felt)"/><circle cx="256" cy="232" r="190" fill="url(#spot)"/><rect x="40" y="40" width="432" height="432" rx="72" fill="none" stroke="url(#gold)" stroke-width="13"/><rect x="58" y="58" width="396" height="396" rx="58" fill="none" stroke="url(#gold)" stroke-width="4" opacity="0.85"/><path transform="translate(96 96) scale(1.7)" d="M0 7.2C0 7.2 -9.5 1 -9.5 -5.6 -9.5 -8.9 -7.1 -10.8 -4.7 -10.8 -2.8 -10.8 -1.1 -9.7 0 -8 1.1 -9.7 2.8 -10.8 4.7 -10.8 7.1 -10.8 9.5 -8.9 9.5 -5.6 9.5 1 0 7.2 0 7.2Z" fill="url(#gold)" opacity="0.9"/><path transform="translate(416 96) scale(1.7)" d="M0 7.2C0 7.2 -9.5 1 -9.5 -5.6 -9.5 -8.9 -7.1 -10.8 -4.7 -10.8 -2.8 -10.8 -1.1 -9.7 0 -8 1.1 -9.7 2.8 -10.8 4.7 -10.8 7.1 -10.8 9.5 -8.9 9.5 -5.6 9.5 1 0 7.2 0 7.2Z" fill="url(#gold)" opacity="0.9"/><path transform="translate(96 416) scale(1.7)" d="M0 7.2C0 7.2 -9.5 1 -9.5 -5.6 -9.5 -8.9 -7.1 -10.8 -4.7 -10.8 -2.8 -10.8 -1.1 -9.7 0 -8 1.1 -9.7 2.8 -10.8 4.7 -10.8 7.1 -10.8 9.5 -8.9 9.5 -5.6 9.5 1 0 7.2 0 7.2Z" fill="url(#gold)" opacity="0.9"/><path transform="translate(416 416) scale(1.7)" d="M0 7.2C0 7.2 -9.5 1 -9.5 -5.6 -9.5 -8.9 -7.1 -10.8 -4.7 -10.8 -2.8 -10.8 -1.1 -9.7 0 -8 1.1 -9.7 2.8 -10.8 4.7 -10.8 7.1 -10.8 9.5 -8.9 9.5 -5.6 9.5 1 0 7.2 0 7.2Z" fill="url(#gold)" opacity="0.9"/><g transform="rotate(-28 256 360)"><rect x="192.0" y="162" width="128" height="196" rx="20" fill="url(#card)" stroke="#a32b27" stroke-width="7"/><path transform="translate(256 196) scale(1.7)" d="M0 7.2C0 7.2 -9.5 1 -9.5 -5.6 -9.5 -8.9 -7.1 -10.8 -4.7 -10.8 -2.8 -10.8 -1.1 -9.7 0 -8 1.1 -9.7 2.8 -10.8 4.7 -10.8 7.1 -10.8 9.5 -8.9 9.5 -5.6 9.5 1 0 7.2 0 7.2Z" fill="#d23b34" opacity="1"/></g><g transform="rotate(28 256 360)"><rect x="192.0" y="162" width="128" height="196" rx="20" fill="url(#card)" stroke="#a32b27" stroke-width="7"/><path transform="translate(256 196) scale(1.7)" d="M0 7.2C0 7.2 -9.5 1 -9.5 -5.6 -9.5 -8.9 -7.1 -10.8 -4.7 -10.8 -2.8 -10.8 -1.1 -9.7 0 -8 1.1 -9.7 2.8 -10.8 4.7 -10.8 7.1 -10.8 9.5 -8.9 9.5 -5.6 9.5 1 0 7.2 0 7.2Z" fill="#d23b34" opacity="1"/></g><rect x="168.0" y="120" width="176" height="236" rx="24" fill="url(#card)" stroke="#a32b27" stroke-width="8"/><rect x="178.0" y="130" width="156" height="216" rx="16" fill="none" stroke="#edc961" stroke-width="2.5" opacity="0.8"/><text x="194.0" y="170" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="40" fill="#d23b34">R</text><text x="318.0" y="334" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="40" fill="#d23b34" transform="rotate(180 318.0 320)">R</text><text x="256" y="290.0" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="150" fill="#d23b34" text-anchor="middle">R</text></svg></span><span class="logo">REOSIET</span></div>
   <p class="subtitle">Score tracker · lowest wins</p>
 
   <!-- ===== SETUP ===== -->
@@ -171,23 +176,22 @@
       <div id="nameInputs"></div>
     </div>
 
-    <div class="panel">
-      <button class="settings-toggle" id="settingsToggle">▸ Point settings (tap to adjust)</button>
-      <div class="settings-body" id="settingsBody">
-        <div class="settings-grid">
-          <div><label>Per trick (no hands)</label><input type="number" id="set_trick" value="10"></div>
-          <div><label>Per heart (no hearts)</label><input type="number" id="set_heart" value="10"></div>
-          <div><label>Per queen (no queens)</label><input type="number" id="set_queen" value="25"></div>
-          <div><label>King of hearts</label><input type="number" id="set_king" value="50"></div>
-          <div><label>No-hands sweep (all 8)</label><input type="number" id="set_moon" value="80"></div>
-          <div></div>
-          <div><label>Reosiet winner</label><input type="number" id="set_reoWin" value="-100"></div>
-          <div><label>Reosiet runner-up</label><input type="number" id="set_reoRun" value="-50"></div>
-        </div>
-        <p class="hint">Defaults match the standard family rules. Negative numbers reduce a player's score.</p>
+    <button class="btn-ghost" id="settingsToggle" style="width:100%">⚙️ Point settings</button>
+    <div class="panel settings-body" id="settingsBody" style="margin-top:12px">
+      <div class="settings-grid">
+        <div><label>Per trick (no hands)</label><input type="number" id="set_trick" value="10"></div>
+        <div><label>Per heart (no hearts)</label><input type="number" id="set_heart" value="10"></div>
+        <div><label>Per queen (no queens)</label><input type="number" id="set_queen" value="25"></div>
+        <div><label>King of hearts</label><input type="number" id="set_king" value="50"></div>
+        <div><label>No-hands sweep (all 8)</label><input type="number" id="set_moon" value="80"></div>
+        <div></div>
+        <div><label>Reosiet winner</label><input type="number" id="set_reoWin" value="-100"></div>
+        <div><label>Reosiet runner-up</label><input type="number" id="set_reoRun" value="-50"></div>
       </div>
+      <p class="hint">Defaults match the standard family rules. Negative numbers reduce a player's score.</p>
     </div>
 
+    <div style="height:10px"></div>
     <button class="btn-primary" id="startBtn">Start Game</button>
     <div style="height:10px"></div>
     <button class="btn-ghost rules-open" style="width:100%">📖 Rules — how to play</button>
@@ -274,18 +278,18 @@
   const MODE_COLOR={nohands:"#5b86cf",nohearts:"#d23b34",noqueens:"#b23a92",noking:"#d23b34",reosiet:"#1faa5a"};
 
   const fan=c=>`<svg viewBox="0 0 32 28" xmlns="http://www.w3.org/2000/svg"><g stroke="#ffffff" stroke-width="1"><rect x="2" y="9" width="11" height="16" rx="2" fill="${c}" transform="rotate(-16 7.5 17)"/><rect x="10.5" y="6" width="11" height="16" rx="2" fill="${c}"/><rect x="19" y="9" width="11" height="16" rx="2" fill="${c}" transform="rotate(16 24.5 17)"/></g></svg>`;
+  const heartPath="M12 20.5C12 20.5 2.5 14.3 2.5 7.7 2.5 4.4 4.9 2.5 7.3 2.5 9.2 2.5 10.9 3.6 12 5.3 13.1 3.6 14.8 2.5 16.7 2.5 19.1 2.5 21.5 4.4 21.5 7.7 21.5 14.3 12 20.5 12 20.5Z";
   const ICON={
     heart:`<svg viewBox="0 0 24 22" xmlns="http://www.w3.org/2000/svg"><path d="M12 20.5C12 20.5 2.5 14.3 2.5 7.7 2.5 4.4 4.9 2.5 7.3 2.5 9.2 2.5 10.9 3.6 12 5.3 13.1 3.6 14.8 2.5 16.7 2.5 19.1 2.5 21.5 4.4 21.5 7.7 21.5 14.3 12 20.5 12 20.5Z" fill="#e0524a"/></svg>`,
     queens:`<svg viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" font-weight="800"><g transform="rotate(-8 11 17)"><rect x="2.5" y="6" width="17" height="22.5" rx="2.6" fill="#fbf5e6" stroke="#b23a33" stroke-width="1.5"/><text x="11" y="21" font-size="13" fill="#23202a" text-anchor="middle">Q</text></g><g transform="rotate(8 21 15)"><rect x="12.5" y="4" width="17" height="22.5" rx="2.6" fill="#fbf5e6" stroke="#b23a33" stroke-width="1.5"/><text x="21" y="19" font-size="13" fill="#d23b34" text-anchor="middle">Q</text></g></svg>`,
-    kingheart:`<svg viewBox="0 0 26 34" xmlns="http://www.w3.org/2000/svg"><rect x="1.6" y="1.6" width="22.8" height="30.8" rx="3.5" fill="#fbf5e6" stroke="#b23a33" stroke-width="1.6"/><text x="5" y="13" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="800" fill="#e0524a">K</text><path d="M13 29.5C13 29.5 7 25.5 7 21.3 7 19.2 8.5 18 10 18 11.2 18 12.2 18.8 13 20 13.8 18.8 14.8 18 16 18 17.5 18 19 19.2 19 21.3 19 25.5 13 29.5 13 29.5Z" fill="#e0524a"/></svg>`
+    kingheart:`<svg viewBox="0 0 30 32" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" font-weight="800"><rect x="5" y="2.5" width="20" height="27" rx="3" fill="#fbf5e6" stroke="#b23a33" stroke-width="1.5"/><text x="15" y="14.5" font-size="12" fill="#e0524a" text-anchor="middle">K</text><path d="${heartPath}" transform="translate(9 15.5) scale(0.5)" fill="#e0524a"/></svg>`
   };
   const handsFan=`<svg viewBox="0 0 32 30" xmlns="http://www.w3.org/2000/svg"><g fill="#fbf5e6" stroke="#b23a33" stroke-width="1.5"><rect x="2.5" y="9" width="11.5" height="17.5" rx="2.2" transform="rotate(-16 8.25 17.75)"/><rect x="10.25" y="6.5" width="11.5" height="17.5" rx="2.2"/><rect x="18" y="9" width="11.5" height="17.5" rx="2.2" transform="rotate(16 23.75 17.75)"/></g></svg>`;
-  const heartPath="M12 20.5C12 20.5 2.5 14.3 2.5 7.7 2.5 4.4 4.9 2.5 7.3 2.5 9.2 2.5 10.9 3.6 12 5.3 13.1 3.6 14.8 2.5 16.7 2.5 19.1 2.5 21.5 4.4 21.5 7.7 21.5 14.3 12 20.5 12 20.5Z";
   const heartsFan=`<svg viewBox="0 0 32 30" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(-16 8.25 17.75)"><rect x="2.5" y="9" width="11.5" height="17.5" rx="2.2" fill="#fbf5e6" stroke="#b23a33" stroke-width="1.5"/><path d="${heartPath}" transform="translate(4.2 13.8) scale(0.34)" fill="#d23b34"/></g><rect x="10.25" y="6.5" width="11.5" height="17.5" rx="2.2" fill="#fbf5e6" stroke="#b23a33" stroke-width="1.5"/><path d="${heartPath}" transform="translate(11.9 11.3) scale(0.34)" fill="#d23b34"/><g transform="rotate(16 23.75 17.75)"><rect x="18" y="9" width="11.5" height="17.5" rx="2.2" fill="#fbf5e6" stroke="#b23a33" stroke-width="1.5"/><path d="${heartPath}" transform="translate(19.7 13.8) scale(0.34)" fill="#d23b34"/></g></svg>`;
-  const reoStack=`<svg viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" font-weight="800"><g fill="#fbf5e6" stroke="#b23a33" stroke-width="1.5"><rect x="8.5" y="2" width="15" height="13" rx="2"/><rect x="7" y="6.5" width="18" height="13" rx="2"/><rect x="8.5" y="21" width="15" height="13" rx="2"/><rect x="7" y="16.5" width="18" height="13" rx="2"/><rect x="6" y="11.5" width="20" height="13" rx="2.4"/></g><text x="16" y="21.7" font-size="11" fill="#d23b34" text-anchor="middle">R</text></svg>`;
+  const reoFan=`<svg viewBox="0 0 32 30" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" font-weight="800"><g fill="#fbf5e6" stroke="#b23a33" stroke-width="1.5" stroke-linejoin="round"><rect x="10.75" y="6" width="10.5" height="18" rx="2.2" transform="rotate(-26 16 24)"/><rect x="10.75" y="6" width="10.5" height="18" rx="2.2" transform="rotate(26 16 24)"/><rect x="8.5" y="4" width="15" height="24" rx="2.2"/></g><text x="16" y="20.5" font-size="14" fill="#d23b34" text-anchor="middle">R</text></svg>`;
   const MODE_ICON={
     nohands:handsFan, nohearts:heartsFan, noqueens:ICON.queens,
-    noking:ICON.kingheart, reosiet:reoStack
+    noking:ICON.kingheart, reosiet:reoFan
   };
 
   const DEFAULT_SETTINGS={trick:10,heart:10,queen:25,king:50,moon:80,reoWin:-100,reoRun:-50};
@@ -692,7 +696,7 @@
 
   // ---- wire ----
   $("countSeg").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b)return; state.count=+b.dataset.n; if(state.players.length>state.count) state.players=state.players.slice(0,state.count); renderSetup(); });
-  $("settingsToggle").addEventListener("click",()=>{ $("settingsBody").classList.toggle("open"); const o=$("settingsBody").classList.contains("open"); $("settingsToggle").textContent=(o?"▾":"▸")+" Point settings (tap to adjust)"; });
+  $("settingsToggle").addEventListener("click",()=>{ $("settingsBody").classList.toggle("open"); });
   $("startBtn").addEventListener("click",startGame);
   $("submitEntryBtn").addEventListener("click",submitEntry);
   $("backBtn").addEventListener("click",()=>{ state.pending=null; save(); render(); });

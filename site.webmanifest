@@ -1,0 +1,15 @@
+{
+  "name": "Reosiet Score Tracker",
+  "short_name": "Reosiet",
+  "description": "Score tracker for the Reosiet card game.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#063b20",
+  "theme_color": "#0b5e31",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
